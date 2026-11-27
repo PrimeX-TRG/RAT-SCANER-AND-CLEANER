@@ -29,6 +29,7 @@ export default function App() {
   const [rebuilt, setRebuilt] = useState(null);
   const [error, setError] = useState("");
   const [query, setQuery] = useState("");
+  const [dragging, setDragging] = useState(false);
 
   const groups = useMemo(() => {
     if (!scan) return [];
