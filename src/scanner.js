@@ -61,7 +61,7 @@ export async function scanJar(file, onProgress = () => {}) {
   if (!file || !file.name.toLowerCase().endsWith(".jar")) throw new Error("Choose a Minecraft .jar file.");
   if (file.size > LIMITS.file) throw new Error("Maximum JAR size is 96 MB.");
 
-  const zip = await JSZip.loadAsync(file, { checkCRC32: true, createFolders: false });
+  const zip = await JSZip.loadAsync(file, { createFolders: false });
   const entries = Object.values(zip.files).filter(item => !item.dir);
   if (entries.length > LIMITS.entries) throw new Error("Archive contains too many entries.");
 
